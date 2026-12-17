@@ -23,7 +23,7 @@ npm run link-check       # Check for broken links in dist/
 
 ## Architecture
 
-The site is a single page. Guide data is inlined as a `guides` array at the top of [src/pages/index.astro](src/pages/index.astro). Each guide entry has `title`, `description`, `slug`, optional `exampleUrl`, `codeUrl`, `downloadUrl`, and a `noCodeRequired` boolean.
+The site is a single page. Guide data is inlined as a `guides` array at the top of [src/pages/index.astro](src/pages/index.astro). Each guide entry has `title`, `description`, `slug`, optional `exampleUrl`, `codeUrl`, `downloadUrl`, `dataUrl`, and a `noCodeRequired` boolean.
 
 ### Page Routes
 
@@ -33,6 +33,7 @@ The site is a single page. Guide data is inlined as a `guides` array at the top 
 
 - [public/demos/plain-html-demo.html](public/demos/plain-html-demo.html) - referenced by the Plain HTML guide card
 - [public/templates/qualtrics-eyetracking-template.qsf](public/templates/qualtrics-eyetracking-template.qsf) - Qualtrics survey template, downloadable from the Qualtrics guide card
+- [public/data/figure1/](public/data/figure1/) - de-identified gaze data behind Figure 1 of the companion paper, linked from the Qualtrics guide card
 
 ### Build Configuration
 
