@@ -42,7 +42,8 @@ const guides = [
     exampleUrl: 'https://uclapsych.qualtrics.com/jfe/form/SV_abD8KUns1FACIQu',
     codeUrl: 'https://github.com/kiante-fernandez/webgazer-qualtrics',
     noCodeRequired: true,
-    downloadUrl: `${base}/templates/qualtrics-eyetracking-template.qsf`
+    downloadUrl: `${base}/templates/qualtrics-eyetracking-template.qsf`,
+    dataUrl: 'https://github.com/kiante-fernandez/webcam-eyetracking/tree/main/public/data/figure1'
   }
 ];
 ---
@@ -110,6 +111,11 @@ const guides = [
               {guide.downloadUrl && (
                 <a href={guide.downloadUrl} class="btn btn-secondary" download>
                   Download Template
+                </a>
+              )}
+              {guide.dataUrl && (
+                <a href={guide.dataUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                  Example Data
                 </a>
               )}
             </div>
