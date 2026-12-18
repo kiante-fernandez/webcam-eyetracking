@@ -28,9 +28,9 @@ test.describe('Navigation', () => {
     await expect(page).toHaveURL(new RegExp(`${BASE_URL}/?#guides$`));
   });
 
-  test('all five guide cards render', async ({ page }) => {
+  test('all six guide cards render', async ({ page }) => {
     await page.goto(BASE_URL);
-    const guideTitles = ['jsPsych Integration', 'oTree Integration', 'PsychoPy Integration', 'Plain HTML Demo', 'Qualtrics Integration'];
+    const guideTitles = ['jsPsych Integration (WebGazer)', 'jsPsych Integration (SaccadeJS)', 'oTree Integration', 'PsychoPy Integration', 'Plain HTML Demo', 'Qualtrics Integration'];
     for (const title of guideTitles) {
       await expect(page.locator(`#guides h3:has-text("${title}")`)).toBeVisible();
     }

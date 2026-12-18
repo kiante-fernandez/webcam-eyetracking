@@ -5,11 +5,19 @@ const base = import.meta.env.BASE_URL;
 
 const guides = [
   {
-    title: 'jsPsych Integration',
+    title: 'jsPsych Integration (WebGazer)',
     description: 'Integrate webcam eye tracking into jsPsych experiments.',
     slug: 'jspsych',
     exampleUrl: 'https://www.jspsych.org/v7/demos/eye-tracking-with-webgazer.html',
     codeUrl: 'https://github.com/xiaozhi2/webgazertutorial',
+    noCodeRequired: false
+  },
+  {
+    title: 'jsPsych Integration (SaccadeJS)',
+    description: 'Use SaccadeJS, a webcam eye tracker built for jsPsych, as an alternative to WebGazer.',
+    slug: 'jspsych-saccadejs',
+    exampleUrl: 'https://saccade.jspsych.org/demo',
+    codeUrl: 'https://github.com/jspsych/saccadejs',
     noCodeRequired: false
   },
   {
