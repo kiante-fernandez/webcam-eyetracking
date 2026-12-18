@@ -23,7 +23,7 @@ npm run link-check       # Check for broken links in dist/
 
 ## Architecture
 
-The site is a single page. Guide data is inlined as a `guides` array at the top of [src/pages/index.astro](src/pages/index.astro). Each guide entry has `title`, `description`, `slug`, optional `exampleUrl`, `codeUrl`, `downloadUrl`, `dataUrl`, and a `noCodeRequired` boolean.
+The site is a single page. Guide data is inlined as a `guides` array at the top of [src/pages/index.astro](src/pages/index.astro). Each guide entry has `title`, `description`, and optional `exampleUrl`, `codeUrl`, `downloadUrl`, `dataUrl`, and `noCodeRequired` (set it to `true` to show the "No coding required" badge).
 
 ### Page Routes
 
@@ -40,8 +40,7 @@ The site is a single page. Guide data is inlined as a `guides` array at the top 
 [astro.config.mjs](astro.config.mjs) sets:
 - `site: 'https://kiante-fernandez.github.io'`
 - `base: '/webcam-eyetracking'` - all URLs prefixed for GitHub Pages
-- `output: 'static'`
-- Integrations: Tailwind (no base styles), Preact (compat mode, currently unused), Sitemap
+- Integrations: Tailwind (no base styles)
 
 ## Adding or Modifying a Guide
 

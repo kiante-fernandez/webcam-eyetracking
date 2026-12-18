@@ -5,40 +5,37 @@ const base = import.meta.env.BASE_URL;
 
 const guides = [
   {
-    title: 'jsPsych Integration',
+    title: 'jsPsych Integration (WebGazer)',
     description: 'Integrate webcam eye tracking into jsPsych experiments.',
-    slug: 'jspsych',
     exampleUrl: 'https://www.jspsych.org/v7/demos/eye-tracking-with-webgazer.html',
-    codeUrl: 'https://github.com/xiaozhi2/webgazertutorial',
-    noCodeRequired: false
+    codeUrl: 'https://github.com/xiaozhi2/webgazertutorial'
+  },
+  {
+    title: 'jsPsych Integration (SaccadeJS)',
+    description: 'Use SaccadeJS, a webcam eye tracker built for jsPsych, as an alternative to WebGazer.',
+    exampleUrl: 'https://saccade.jspsych.org/demo',
+    codeUrl: 'https://github.com/jspsych/saccadejs'
   },
   {
     title: 'oTree Integration',
     description: 'Implement eye tracking in oTree for experimental economics tasks.',
-    slug: 'otree',
-    codeUrl: 'https://github.com/kiante-fernandez/otree-et',
-    noCodeRequired: false
+    codeUrl: 'https://github.com/kiante-fernandez/otree-et'
   },
   {
     title: 'PsychoPy Integration',
     description: 'Integrate webcam eye tracking into PsychoPy experiments.',
-    slug: 'psychopy',
     exampleUrl: 'https://run.pavlovia.org/demos/eye_tracking_face_preference/',
-    codeUrl: 'https://gitlab.pavlovia.org/demos/eye_tracking_face_preference',
-    noCodeRequired: false
+    codeUrl: 'https://gitlab.pavlovia.org/demos/eye_tracking_face_preference'
   },
   {
     title: 'Plain HTML Demo',
     description: 'A minimal example showing how to add eye tracking to any HTML page.',
-    slug: 'plain-html',
     exampleUrl: `${base}/demos/plain-html-demo.html`,
-    codeUrl: 'https://raw.githubusercontent.com/kiante-fernandez/webcam-eyetracking/refs/heads/main/public/demos/plain-html-demo.html',
-    noCodeRequired: false
+    codeUrl: 'https://raw.githubusercontent.com/kiante-fernandez/webcam-eyetracking/refs/heads/main/public/demos/plain-html-demo.html'
   },
   {
     title: 'Qualtrics Integration',
     description: 'Add eye tracking to your Qualtrics surveys.',
-    slug: 'qualtrics',
     exampleUrl: 'https://uclapsych.qualtrics.com/jfe/form/SV_abD8KUns1FACIQu',
     codeUrl: 'https://github.com/kiante-fernandez/webgazer-qualtrics',
     noCodeRequired: true,
@@ -71,13 +68,9 @@ const guides = [
   </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <section class="mb-16">
-      <div class="prose prose-lg max-w-none text-gray-700">
-        <p>
-          AI agents now complete online surveys autonomously, bypassing CAPTCHAs and attention checks. We propose <strong>proof by presence</strong>: webcam eye tracking adds a physiological signal that's hard for software to fake. The guides below show how to integrate it into common research platforms.
-        </p>
-      </div>
-    </section>
+    <p class="mb-16 text-gray-700">
+      AI agents now complete online surveys autonomously, bypassing CAPTCHAs and attention checks. We propose <strong>proof by presence</strong>: webcam eye tracking adds a physiological signal that's hard for software to fake. The guides below show how to integrate it into common research platforms.
+    </p>
 
     <section id="guides" class="mb-16 scroll-mt-20">
       <h2 class="text-3xl font-bold text-gray-900 mb-2">Integration Guides</h2>
@@ -127,24 +120,20 @@ const guides = [
     <section id="paper" class="mb-16 scroll-mt-20">
       <h2 class="text-3xl font-bold text-gray-900 mb-6">Companion Paper</h2>
       <div class="border-l-4 border-primary-600 bg-gray-50 p-6 rounded-r-lg">
-        <div class="flex items-start justify-between gap-4 flex-wrap">
-          <div class="flex-1 min-w-0">
-            <h3 class="text-xl font-semibold text-gray-900 mb-2">
-              <a href="https://osf.io/preprints/psyarxiv/ecrdw_v1" class="hover:text-primary-600" target="_blank" rel="noopener noreferrer">
-                Defending Against AI Agents with Webcam Eye Tracking
-              </a>
-            </h3>
-            <p class="text-sm text-gray-600 mb-3">
-              Kianté A. Fernandez, Xiaozhi Yang, Stephanie M. Smith, Ian Krajbich
-            </p>
-            <p class="text-gray-700 mb-4">
-              This position paper accompanies the guides and sets out our stance on current practices for using webcam eye tracking to defend against AI agents.
-            </p>
-            <a href="https://osf.io/preprints/psyarxiv/ecrdw_v1" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              Read Working Paper
-            </a>
-          </div>
-        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">
+          <a href="https://osf.io/preprints/psyarxiv/ecrdw_v1" class="hover:text-primary-600" target="_blank" rel="noopener noreferrer">
+            Defending Against AI Agents with Webcam Eye Tracking
+          </a>
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          Kianté A. Fernandez, Xiaozhi Yang, Stephanie M. Smith, Ian Krajbich
+        </p>
+        <p class="text-gray-700 mb-4">
+          This position paper accompanies the guides and sets out our stance on current practices for using webcam eye tracking to defend against AI agents.
+        </p>
+        <a href="https://osf.io/preprints/psyarxiv/ecrdw_v1" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          Read Working Paper
+        </a>
       </div>
     </section>
 
@@ -178,9 +167,3 @@ const guides = [
     </section>
   </div>
 </Layout>
-
-<style>
-  .prose p {
-    margin-bottom: 1rem;
-  }
-</style>

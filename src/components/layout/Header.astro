@@ -1,64 +1,51 @@
 ---
-const base = import.meta.env.BASE_URL;
-
 const navItems = [
-  { href: `${base}#guides`, label: 'Guides' },
-  { href: `${base}#paper`, label: 'Paper' },
-  { href: `${base}#about`, label: 'About' }
+  { href: '#guides', label: 'Guides' },
+  { href: '#paper', label: 'Paper' },
+  { href: '#about', label: 'About' }
 ];
 ---
 
 <header class="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-16">
-      <div class="flex items-center">
-        <a href={base} class="text-xl font-bold text-white hover:text-primary-400">
-          Webcam Eye-Tracking
-        </a>
-      </div>
-      <nav class="hidden md:flex space-x-6" aria-label="Main navigation">
-        {navItems.map((item) => (
-          <a
-            href={item.href}
-            class="text-white hover:text-primary-400 font-medium transition-colors"
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-      <button
-        id="mobile-menu-button"
-        class="md:hidden p-2 rounded-md text-white hover:bg-gray-800"
-        aria-label="Toggle mobile menu"
-        aria-expanded="false"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
-    </div>
-  </div>
-  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-800">
-    <nav class="px-4 py-3 space-y-2" aria-label="Mobile navigation">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+    <a href={`${import.meta.env.BASE_URL}/`} class="text-xl font-bold text-white hover:text-primary-400">
+      Webcam Eye-Tracking
+    </a>
+    <nav class="hidden md:flex space-x-6" aria-label="Main navigation">
       {navItems.map((item) => (
         <a
           href={item.href}
-          class="block px-3 py-2 rounded-md text-white hover:bg-gray-800 hover:text-primary-400"
+          class="text-white hover:text-primary-400 font-medium transition-colors"
         >
           {item.label}
         </a>
       ))}
     </nav>
+    {/* <details> toggles the phone menu natively. The nav's onclick closes it after a tap,
+        because an in-page link does not reload the page. */}
+    <details class="md:hidden">
+      <summary
+        class="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-2 rounded-md text-white hover:bg-gray-800"
+        aria-label="Toggle mobile menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </summary>
+      <nav
+        class="absolute inset-x-0 top-full bg-gray-900 border-y border-gray-800 px-4 py-3 space-y-2"
+        aria-label="Mobile navigation"
+        onclick="this.closest('details').open = false"
+      >
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class="block px-3 py-2 rounded-md text-white hover:bg-gray-800 hover:text-primary-400"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </details>
   </div>
 </header>
-
-<script>
-  const button = document.getElementById('mobile-menu-button');
-  const menu = document.getElementById('mobile-menu');
-
-  button?.addEventListener('click', () => {
-    const isExpanded = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!isExpanded));
-    menu?.classList.toggle('hidden');
-  });
-</script>
