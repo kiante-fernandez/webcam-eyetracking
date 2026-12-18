@@ -47,6 +47,13 @@ test.describe('Navigation', () => {
     await expect(page.locator('body')).toHaveAttribute('data-same-document', '');
   });
 
+  test('head has a trailing-slash canonical URL and a favicon that loads', async ({ page }) => {
+    await page.goto(BASE_URL);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/webcam-eyetracking\/$/);
+    const icon = await page.locator('link[rel="icon"]').getAttribute('href');
+    expect((await page.request.get(icon!)).ok()).toBe(true);
+  });
+
   test('guide cards render', async ({ page }) => {
     await page.goto(BASE_URL);
     await expect(page.locator('#guides h3')).toHaveText([

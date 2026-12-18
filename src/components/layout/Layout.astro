@@ -9,7 +9,9 @@ export interface Props {
 
 const { title } = Astro.props;
 const description = 'Integration guides for embedding webcam-based eye tracking in online research.';
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// GitHub Pages serves each page at its trailing-slash URL and redirects the bare path to it,
+// so the canonical URL must end in a slash. Astro leaves it off for the root page under `base`.
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 ---
 
 <!doctype html>
@@ -21,6 +23,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="generator" content={Astro.generator} />
 
     <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
