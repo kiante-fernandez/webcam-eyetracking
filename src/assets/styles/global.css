@@ -3,43 +3,15 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --color-text: #1f2937;
-    --color-bg: #ffffff;
-    --color-bg-secondary: #f9fafb;
-    --color-border: #e5e7eb;
-    --color-primary: #0369a1;
-    --color-primary-hover: #075985;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
   html {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: var(--color-text);
-    background-color: var(--color-bg);
+    color: theme('colors.gray.800');
+    background-color: theme('colors.white');
     line-height: 1.6;
   }
 
-  body {
-    margin: 0;
-    padding: 0;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3 {
     line-height: 1.2;
-    font-weight: 600;
     margin: 1.5rem 0 0.75rem;
-  }
-
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  h2 {
-    font-size: 2rem;
   }
 
   h3 {
@@ -47,40 +19,21 @@
   }
 
   a {
-    color: var(--color-primary);
+    color: theme('colors.primary.600');
     text-decoration: none;
   }
 
-  a:hover {
-    color: var(--color-primary-hover);
+  /* :where() keeps the hover style at element specificity: it still overrides the
+     plain `a` rule above, but any class on a link (buttons, the skip link) wins. */
+  a:where(:hover) {
+    color: theme('colors.primary.700');
     text-decoration: underline;
-  }
-
-  code {
-    font-family: 'Fira Code', monospace;
-    background-color: var(--color-bg-secondary);
-    padding: 0.125rem 0.25rem;
-    border-radius: 0.25rem;
-    font-size: 0.875em;
-  }
-
-  pre {
-    background-color: var(--color-bg-secondary);
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    padding: 1rem;
-    overflow-x: auto;
-  }
-
-  pre code {
-    background: none;
-    padding: 0;
   }
 }
 
 @layer components {
   .btn {
-    @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200;
+    @apply px-4 py-2 rounded-lg font-medium no-underline transition-colors duration-200;
   }
 
   .btn-primary {
@@ -96,7 +49,7 @@
   }
 
   .skip-link {
-    @apply absolute left-0 top-0 bg-primary-700 text-white px-4 py-2 -translate-y-full focus:translate-y-0 transition-transform;
+    @apply absolute left-0 top-0 bg-primary-600 text-white px-4 py-2 -translate-y-full focus:translate-y-0 transition-transform;
     z-index: 100;
   }
 }

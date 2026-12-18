@@ -19,11 +19,11 @@ Guides are defined inline in the `guides` array at the top of [src/pages/index.a
 {
   title: 'Platform Integration',         // shown as card heading
   description: 'One-sentence summary.',
-  slug: 'platform',                      // kebab-case
   exampleUrl: 'https://...',             // optional: hosted live demo
   codeUrl: 'https://github.com/...',     // optional: source repo
   downloadUrl: '/path/to/template',      // optional: downloadable asset
-  noCodeRequired: false                  // true shows a "No coding required" badge
+  dataUrl: 'https://...',                // optional: link to example data
+  noCodeRequired: true                   // optional: shows a "No coding required" badge
 }
 ```
 

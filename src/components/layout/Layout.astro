@@ -1,15 +1,14 @@
 ---
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import SkipToContent from '../common/SkipToContent.astro';
 import '../../assets/styles/global.css';
 
 export interface Props {
   title: string;
-  description?: string;
 }
 
-const { title, description = 'A directory of webcam-based eye-tracking software'} = Astro.props;
+const { title } = Astro.props;
+const description = 'Integration guides for embedding webcam-based eye tracking in online research.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -23,22 +22,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
 
-    <!-- Twitter -->
+    {/* Twitter reads the Open Graph tags above for url, title and description */}
     <meta property="twitter:card" content="summary" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
 
     <title>{title}</title>
   </head>
   <body>
-    <SkipToContent />
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <Header />
     <main id="main-content" class="min-h-screen" tabindex="-1">
       <slot />
